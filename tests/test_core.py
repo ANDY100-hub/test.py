@@ -5,7 +5,7 @@ from crinet_sales.scoring import score_lead
 class T(unittest.TestCase):
     def test_flow(self):
         con = db.connect(os.path.join(tempfile.mkdtemp(), "t.db"))
-        self.assertEqual(db.import_csv(con, "data/seed_leads.csv"), 20)
+        self.assertEqual(db.import_csv(con, "data/seed_leads.csv"), 22)
         self.assertEqual(db.import_csv(con, "data/seed_leads.csv"), 0)  # 중복 방지
         r = {"name": "A", "segment": "용접·금속가공", "employees": "120", "email": "a@b.c", "consent": "1"}
         self.assertGreater(score_lead(r), score_lead({"name": "B"}))
