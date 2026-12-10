@@ -12,8 +12,12 @@ def main(argv=None):
     a = sp.add_parser("stage"); a.add_argument("id", type=int); a.add_argument("stage", choices=STAGES)
     a = sp.add_parser("why"); a.add_argument("id", type=int)
     sp.add_parser("report")
+    a = sp.add_parser("convert"); a.add_argument("src"); a.add_argument("dst"); a.add_argument("--source", default="산업단지 입주기업"); a.add_argument("--only", nargs="*", help="남길 세그먼트")
     a = sp.add_parser("bids"); a.add_argument("json")
     args = ap.parse_args(argv)
+    if args.cmd == "convert":
+        from . import kicox
+        print(f"{kicox.convert(args.src, args.dst, args.source, set(args.only) if args.only else None)}건 변환"); return 0
     con = db.connect()
     if args.cmd == "import":
         print(f"{db.import_csv(con, args.csv)}건 신규 등록")
